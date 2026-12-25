@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة HASSAN MOHAMMED | المنصة التعليمية الحديثة</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e3a8a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='34' font-family='Arial'%3EH%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="منصة HASSAN MOHAMMED التعليمية - ملازم دراسية، مؤقت دراسة ذكي، لوحة المتصدرين، وتبليغات الإدارة والمدرسين." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand" onclick="navigateTo('home')" role="button" tabindex="0">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">منصة HASSAN MOHAMMED</span>
+          <span class="brand-sub">التعليمية</span>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="nav-links" id="nav-links" aria-label="التنقل الرئيسي">
+        <button class="nav-btn active" data-page="home" onclick="navigateTo('home')">
+          <span>الرئيسية</span>
+        </button>
+        <button class="nav-btn" data-page="study" onclick="navigateTo('study')">
+          <span>السشن الدراسي</span>
+        </button>
+        <button class="nav-btn" data-page="leaderboard" onclick="navigateTo('leaderboard')">
+          <span>أبطال الدراسة</span>
+        </button>
+        <button class="nav-btn" data-page="announcements" onclick="navigateTo('announcements')">
+          <span>تبليغات الإدارة والمدرسين</span>
+        </button>
+        <button class="nav-btn" data-page="complaints" onclick="navigateTo('complaints')">
+          <span>الشكاوى والمقترحات</span>
+        </button>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions">
+        <!-- Notification Bell -->
+        <div class="notif-wrapper">
+          <button class="icon-btn" id="notif-btn" aria-label="الإشعارات" onclick="toggleNotifications(event)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="notif-badge" id="notif-badge" hidden>0</span>
+          </button>
+          <div class="notif-dropdown" id="notif-dropdown" hidden>
+            <div class="notif-header">
+              <h4>التبليغات والإشعارات</h4>
+              <button class="text-link-sm" onclick="markAllNotificationsRead()">تحديد الكل كمقروء</button>
+            </div>
+            <div class="notif-list" id="notif-list"></div>
+            <div class="notif-footer">
+              <button class="btn-link" onclick="navigateTo('announcements'); closeNotifications();">عرض جميع التبليغات</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account Button -->
+        <button class="nav-action-btn" data-page="account" id="nav-account-btn" onclick="navigateTo('account')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span id="nav-account-label">حسابي</span>
+        </button>
+
+        <!-- Admin Dashboard Button -->
+        <button class="nav-action-btn admin-pill" data-page="admin" id="nav-admin-btn" onclick="navigateTo('admin')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span class="hide-sm">لوحة المدير</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="القائمة" onclick="toggleMobileMenu()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <button class="mobile-nav-btn active" data-page="home" onclick="navigateTo('home')">الرئيسية</button>
+      <button class="mobile-nav-btn" data-page="study" onclick="navigateTo('study')">السشن الدراسي</button>
+      <button class="mobile-nav-btn" data-page="leaderboard" onclick="navigateTo('leaderboard')">أبطال الدراسة</button>
+      <button class="mobile-nav-btn" data-page="announcements" onclick="navigateTo('announcements')">تبليغات الإدارة والمدرسين</button>
+      <button class="mobile-nav-btn" data-page="complaints" onclick="navigateTo('complaints')">الشكاوى والمقترحات</button>
+      <button class="mobile-nav-btn" data-page="account" onclick="navigateTo('account')">حسابي</button>
+      <button class="mobile-nav-btn" data-page="admin" onclick="navigateTo('admin')">لوحة تحكم المدير</button>
+    </div>
+  </header>
+
+  <!-- Main Content Area (Single Active Independent Page) -->
+  <main class="main-content" id="app-root"></main>
+
+  <!-- Floating AI Study Assistant Button & Drawer -->
+  <button class="ai-fab" id="ai-fab" onclick="toggleAIChat()" aria-label="مساعد الذكاء الاصطناعي">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/>
+      <path d="M16 14a4 4 0 0 1 4 4v2H4v-2a4 4 0 0 1 4-4h8z"/>
+      <circle cx="9" cy="6" r="1" fill="currentColor"/>
+      <circle cx="15" cy="6" r="1" fill="currentColor"/>
+    </svg>
+    <span>مساعد الذكاء الاصطناعي</span>
+  </button>
+
+  <aside class="ai-drawer" id="ai-drawer" hidden aria-label="مساعد الذكاء الاصطناعي">
+    <div class="ai-drawer-header">
+      <div class="ai-title-group">
+        <div class="ai-avatar">AI</div>
+        <div>
+          <h3>مساعد HASSAN MOHAMMED الذكي</h3>
+          <span class="ai-status">متصل • جاهز لمساعدتك في دراستك</span>
+        </div>
+      </div>
+      <button class="icon-btn" onclick="toggleAIChat()" aria-label="إغلاق">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="ai-messages" id="ai-messages"></div>
+    <div class="ai-quick-prompts">
+      <button onclick="sendQuickPrompt('كيف أنظم وقتي للدراسة؟')">تنظيم الوقت</button>
+      <button onclick="sendQuickPrompt('اشرح لي أساسيات الكهرباء')">أساسيات الكهرباء</button>
+      <button onclick="sendQuickPrompt('نصائح للتركيز في الرياضيات')">نصائح الرياضيات</button>
+    </div>
+    <form class="ai-input-form" onsubmit="handleAIChatSubmit(event)">
+      <input type="text" id="ai-input" placeholder="اسألني عن أي مادة دراسية..." autocomplete="off" required />
+      <button type="submit" class="btn btn-primary btn-sm">إرسال</button>
+    </form>
+  </aside>
+
+  <!-- Focus Check Modal (Anti-Cheat every 20 mins / inactivity) -->
+  <div class="modal-overlay" id="focus-check-modal" hidden>
+    <div class="modal-card focus-modal">
+      <div class="focus-icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <h2>فحص التواجد الدراسي</h2>
+      <p>هل ما زلت تدرس بتركيز؟ يرجى تأكيد تواجدك للاستمرار في احتساب وقت الدراسة.</p>
+      <div class="focus-countdown" id="focus-countdown">60</div>
+      <span class="focus-sub">ثانية متبقية قبل إيقاف المؤقت تلقائياً</span>
+      <button class="btn btn-primary btn-lg full-width" onclick="confirmFocusCheck()">
+        نعم، مستمر في الدراسة
+      </button>
+    </div>
+  </div>
+
+  <!-- PDF Preview Modal -->
+  <div class="modal-overlay" id="pdf-preview-modal" hidden>
+    <div class="modal-card pdf-modal">
+      <div class="pdf-modal-header">
+        <div>
+          <h3 id="pdf-modal-title">معاينة الملزمة</h3>
+          <span id="pdf-modal-sub" class="text-muted"></span>
+        </div>
+        <div class="pdf-modal-actions">
+          <button class="btn btn-primary btn-sm" id="pdf-modal-download">تحميل PDF</button>
+          <button class="icon-btn" onclick="closePdfModal()" aria-label="إغلاق">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="pdf-modal-body" id="pdf-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>© 2026 <strong>منصة HASSAN MOHAMMED</strong> التعليمية — جميع الحقوق محفوظة</p>
+      <p class="footer-sub">صُممت بعناية لدعم مسيرتك العلمية والتفوق الدراسي</p>
+    </div>
+  </footer>
+
+  <script src="js/pdf.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
